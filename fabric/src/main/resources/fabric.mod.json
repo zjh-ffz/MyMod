@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "mymod",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "name": "MyMod OpenPGP 工具",
   "description": "OpenPGP 密钥生成、加解密、签名验签，支持文件与密钥服务器",
   "authors": ["zjh-ffz"],

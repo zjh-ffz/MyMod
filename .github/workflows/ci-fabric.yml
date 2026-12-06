@@ -2,11 +2,24 @@ name: Build Fabric 1.20.1
 
 on:
   push:
-    branches: [multiloader-1.20.1]
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - 'fabric/**'
+      - '.github/workflows/ci-fabric.yml'
+  pull_request:
+    branches: [main]
     paths:
       - 'fabric/**'
       - '.github/workflows/ci-fabric.yml'
   workflow_dispatch:
+
+env:
+  JAVA_VERSION: '17'
+  MOD_VERSION: '1.2.2'
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -14,23 +27,43 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup JDK 17
+      - name: Setup JDK ${{ env.JAVA_VERSION }}
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '${{ env.JAVA_VERSION }}'
           distribution: 'temurin'
+          cache: 'gradle'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
 
-      - name: Build Fabric module
+      - name: Build
         working-directory: fabric
         run: ./gradlew build --no-daemon --no-configuration-cache
 
-      - name: Upload artifacts
+      - name: Sign JAR with keystore
+        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > /tmp/mymod.keystore
+          jarsigner -keystore /tmp/mymod.keystore \
+            -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
+            fabric/build/libs/mymod-fabric-1.20.1.jar "$KEYSTORE_ALIAS"
+          jarsigner -verify fabric/build/libs/mymod-fabric-1.20.1.jar | tail -2
+
+      - name: Upload artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fabric-1.20.1
-          path: fabric/build/libs/*.jar
+          name: mymod-fabric-1.20.1.jar
+          path: fabric/build/libs/mymod-fabric-1.20.1.jar
           if-no-files-found: warn
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: fabric/build/libs/mymod-fabric-1.20.1.jar
+          generate_release_notes: true

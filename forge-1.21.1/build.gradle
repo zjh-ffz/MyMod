@@ -3,7 +3,16 @@ plugins {
     id 'java'
 }
 
-version = '1.2.1'
+version = '1.2.2'
+
+base {
+    archivesName = 'mymod-forge-1.21.1'
+}
+
+tasks.named('jar') {
+    archiveVersion = ''
+}
+
 group = 'com.example.mymod'
 
 java {
