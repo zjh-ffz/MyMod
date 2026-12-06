@@ -12,7 +12,7 @@ on:
 env:
   JAVA_VERSION: 17
   FORGE_VERSION: 1.20.1-47.4.1
-  MOD_VERSION: 1.1.0
+  MOD_VERSION: 1.2.1
 
 permissions:
   contents: write
