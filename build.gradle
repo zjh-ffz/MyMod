@@ -1,6 +1,5 @@
 plugins {
     id 'net.minecraftforge.gradle' version '6.0.18'
-    id 'org.jetbrains.kotlin.jvm' version '1.9.22'
     id 'maven-publish'
     // id 'signing'
 }
@@ -34,10 +33,6 @@ java {
 
 tasks.withType(JavaCompile).configureEach {
     options.release.set(17)
-}
-
-kotlin {
-    jvmToolchain(17)
 }
 
 sourceSets {
