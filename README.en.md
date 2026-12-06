@@ -11,10 +11,10 @@ Latest: **[v1.2.3](https://github.com/zjh-ffz/MyMod/releases/tag/v1.2.3)**. Pick
 
 | Game version | Forge | NeoForge | Fabric |
 | --- | --- | --- | --- |
-| **1.20.1** | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.20.1-forge%5D.%5B1.2.3%5D.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.20.1-neoforge%5D.%5B1.2.3%5D.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.20.1-fabric%5D.%5B1.2.3%5D.jar) |
-| **1.21.1** | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.21.1-forge%5D.%5B1.2.3%5D.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.21.1-neoforge%5D.%5B1.2.3%5D.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.21.1-fabric%5D.%5B1.2.3%5D.jar) |
+| **1.20.1** | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.20.1-forge-1.2.3.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.20.1-neoforge-1.2.3.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.20.1-fabric-1.2.3.jar) |
+| **1.21.1** | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.21.1-forge-1.2.3.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.21.1-neoforge-1.2.3.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.21.1-fabric-1.2.3.jar) |
 
-File names:
+Want the canonical file names (`mcOPENPGP[<game version>-<loader>].[<version>].jar`)? Grab **[mcOPENPGP-1.2.3-all.zip](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.2.3-all.zip)** — after extracting, the names match the convention exactly. GitHub strips `[` and `]` from release asset names, so individual assets use `-` separators.
 
 ```
 mcOPENPGP[1.20.1-forge].[1.2.3].jar
