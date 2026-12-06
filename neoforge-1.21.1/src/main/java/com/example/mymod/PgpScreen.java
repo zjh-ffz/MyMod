@@ -42,8 +42,10 @@ public class PgpScreen extends Screen {
                 FormattedCharSequence.forward("*".repeat(text.length()), Style.EMPTY));
         this.addRenderableWidget(passphraseBox);
 
-        rememberBox = new Checkbox(left, top + 50, 20, 20,
-                Component.literal("记住口令（加密保存）"), PgpConfig.rememberPassphrase());
+        rememberBox = Checkbox.builder(Component.literal("记住口令（加密保存）"), this.font)
+                .pos(left, top + 50)
+                .selected(PgpConfig.rememberPassphrase())
+                .build();
         this.addRenderableWidget(rememberBox);
 
         this.addRenderableWidget(Button.builder(Component.literal("生成密钥"), button -> runWithProgress(
@@ -123,7 +125,7 @@ public class PgpScreen extends Screen {
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        this.renderBackground(guiGraphics);
+        this.renderBackground(guiGraphics, mouseX, mouseY, partialTicks);
         guiGraphics.drawCenteredString(this.font, this.title, this.width / 2, 20, 0xFFFFFF);
 
         int left = this.width / 2 - 160;
