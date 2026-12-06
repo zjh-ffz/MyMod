@@ -38,6 +38,7 @@ public class PgpScreen extends Screen {
         this.addRenderableWidget(identityBox);
 
         passphraseBox = new EditBox(this.font, left, top + 26, 310, 20, Component.literal("口令"));
+        passphraseBox.setHint(Component.literal("无密码请直接敲空格"));
         passphraseBox.setFormatter((text, cursor) ->
                 FormattedCharSequence.forward("*".repeat(text.length()), Style.EMPTY));
         this.addRenderableWidget(passphraseBox);
@@ -50,8 +51,7 @@ public class PgpScreen extends Screen {
 
         this.addRenderableWidget(Button.builder(Component.literal("生成密钥"), button -> runWithProgress(
                 "生成密钥", progress -> {
-                    PgpManager.generateKeyPair(identityBox.getValue(), passphraseBox.getValue(),
-                            rememberBox.selected(), progress);
+                    PgpManager.generateKeyPair(identityBox.getValue(), passphraseOf(), rememberBox.selected(), progress);
                     return "密钥已生成，可用 /pgp export public 查看公钥。";
                 })).bounds(left, top + 76, 150, 20).build());
 
@@ -70,7 +70,13 @@ public class PgpScreen extends Screen {
                 .bounds(left, top + 138, 150, 20).build());
 
         this.addRenderableWidget(Button.builder(Component.literal("解密文本"), button -> runWithProgress(
-                "解密", progress -> PgpManager.decrypt(inputBox.getValue(), progress)))
+                "解密", progress -> {
+                    String text = inputBox.getValue();
+                    if (!PgpManager.looksLikePgpMessage(text)) {
+                        return "未检测到 PGP 密文（需以 -----BEGIN PGP MESSAGE----- 开头）";
+                    }
+                    return PgpManager.decryptAuto(text, progress);
+                }))
                 .bounds(right, top + 138, 150, 20).build());
 
         this.addRenderableWidget(Button.builder(Component.literal("签名文本"), button -> runWithProgress(
@@ -136,6 +142,12 @@ public class PgpScreen extends Screen {
 
         super.render(guiGraphics, mouseX, mouseY, partialTicks);
         guiGraphics.drawCenteredString(this.font, statusText, this.width / 2, this.height - 40, 0xFFCC66);
+    }
+
+    /** 口令框内容：空白（含单个空格）视为“无密码”。 */
+    private String passphraseOf() {
+        String raw = passphraseBox.getValue();
+        return raw == null ? "" : raw.trim();
     }
 
     @Override

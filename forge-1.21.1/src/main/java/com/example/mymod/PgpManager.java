@@ -341,6 +341,34 @@ public final class PgpManager {
         return out.toString(StandardCharsets.UTF_8);
     }
 
+    /** 是否像一段 PGP 密文（Armored）。 */
+    public static boolean looksLikePgpMessage(String raw) {
+        return raw != null && raw.contains("-----BEGIN PGP MESSAGE-----");
+    }
+
+    /** 清洗粘贴进来的文本：还原转义换行、去掉密文前的多余字符。 */
+    public static String normalizeArmor(String raw) {
+        if (raw == null) {
+            return "";
+        }
+        String s = raw.replace("\\r", "").replace("\\n", "\n").trim();
+        int idx = s.indexOf("-----BEGIN PGP MESSAGE-----");
+        if (idx > 0) {
+            s = s.substring(idx);
+        }
+        return s;
+    }
+
+    /**
+     * 智能解密：检测到 PGP 密文就解密；否则原样返回（并在上层提示未识别到密文）。
+     */
+    public static String decryptAuto(String input, PgpProgress progress) throws Exception {
+        if (!looksLikePgpMessage(input)) {
+            return input;
+        }
+        return decrypt(normalizeArmor(input), progress);
+    }
+
     public static String decrypt(String armoredCiphertext) throws Exception {
         return decrypt(armoredCiphertext, PgpProgress.NOOP);
     }
@@ -351,8 +379,9 @@ public final class PgpManager {
             throw new IllegalStateException("请先生成或导入私钥。");
         }
         progress.update(10, "解析密文");
+        String normalized = normalizeArmor(armoredCiphertext);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
-        try (InputStream in = new ByteArrayInputStream(armoredCiphertext.getBytes(StandardCharsets.UTF_8))) {
+        try (InputStream in = new ByteArrayInputStream(normalized.getBytes(StandardCharsets.UTF_8))) {
             decryptStream(in, out, progress, -1);
         }
         progress.update(100, "解密完成");

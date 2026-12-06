@@ -169,8 +169,10 @@ public class PgpCommand {
     private static int executeDecrypt(CommandSourceStack source, String ciphertext) {
         PgpProgress progress = new PgpProgress.Chat(source, "解密");
         try {
-            String decrypted = PgpManager.decrypt(ciphertext, progress);
-            source.sendSuccess(() -> Component.literal("[PGP] 解密结果:\n" + decrypted), false);
+            boolean isPgp = PgpManager.looksLikePgpMessage(ciphertext);
+            String decrypted = PgpManager.decryptAuto(ciphertext, progress);
+            String prefix = isPgp ? "[PGP] 解密结果:\n" : "[PGP] 未检测到 PGP 密文，已按原文返回:\n";
+            source.sendSuccess(() -> Component.literal(prefix + decrypted), false);
             return 1;
         } catch (Exception e) {
             source.sendFailure(Component.literal("[PGP] 解密失败: " + e.getMessage()));
