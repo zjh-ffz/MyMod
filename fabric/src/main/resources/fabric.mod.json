@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "mymod",
+  "version": "1.1.0",
+  "name": "MyMod OpenPGP 工具",
+  "description": "OpenPGP 密钥生成、加解密、签名验签，支持文件与密钥服务器",
+  "authors": ["zjh-ffz"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.mymod.MyMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
