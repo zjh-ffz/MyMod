@@ -1,0 +1,36 @@
+name: Build Fabric 1.21.1
+
+on:
+  push:
+    branches: [multiloader-1.21.1]
+    paths:
+      - 'fabric-1.21.1/**'
+      - '.github/workflows/ci-fabric-1211.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Build Fabric 1.21.1
+        working-directory: fabric-1.21.1
+        run: ./gradlew build --no-daemon --no-configuration-cache
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fabric-1.21.1
+          path: fabric-1.21.1/build/libs/*.jar
+          if-no-files-found: warn
