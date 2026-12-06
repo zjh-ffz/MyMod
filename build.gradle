@@ -11,10 +11,10 @@ plugins {
 //     maven { url 'https://repo.spongepowered.org/repository/maven-public/' }
 // }
 
-version = '1.2.2'
+version = '1.2.3'
 
 base {
-    archivesName = 'mymod-forge-1.20.1'
+    archivesName = 'mcOPENPGP[1.20.1-forge].[1.2.3]'
 }
 
 tasks.named('jar') {

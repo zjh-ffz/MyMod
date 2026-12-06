@@ -7,15 +7,31 @@ The same feature set ships for **1.20.1 and 1.21.1, across Forge, NeoForge and F
 
 ## Download
 
-Latest: **[v1.2.2](https://github.com/zjh-ffz/MyMod/releases/tag/v1.2.2)**. Pick the single jar matching your game version and loader, then drop it into `mods/`.
+Latest: **[v1.2.3](https://github.com/zjh-ffz/MyMod/releases/tag/v1.2.3)**. Pick the jar matching your game version and loader, then drop it into `mods/`.
 
 | Game version | Forge | NeoForge | Fabric |
 | --- | --- | --- | --- |
-| **1.20.1** | [mymod-forge-1.20.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-forge-1.20.1.jar) | [mymod-neoforge-1.20.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-neoforge-1.20.1.jar) | [mymod-fabric-1.20.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-fabric-1.20.1.jar) |
-| **1.21.1** | [mymod-forge-1.21.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-forge-1.21.1.jar) | [mymod-neoforge-1.21.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-neoforge-1.21.1.jar) | [mymod-fabric-1.21.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-fabric-1.21.1.jar) |
+| **1.20.1** | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.20.1-forge%5D.%5B1.2.3%5D.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.20.1-neoforge%5D.%5B1.2.3%5D.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.20.1-fabric%5D.%5B1.2.3%5D.jar) |
+| **1.21.1** | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.21.1-forge%5D.%5B1.2.3%5D.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.21.1-neoforge%5D.%5B1.2.3%5D.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.21.1-fabric%5D.%5B1.2.3%5D.jar) |
 
+File names:
+
+```
+mcOPENPGP[1.20.1-forge].[1.2.3].jar
+mcOPENPGP[1.20.1-neoforge].[1.2.3].jar
+mcOPENPGP[1.20.1-fabric].[1.2.3].jar
+mcOPENPGP[1.21.1-forge].[1.2.3].jar
+mcOPENPGP[1.21.1-neoforge].[1.2.3].jar
+mcOPENPGP[1.21.1-fabric].[1.2.3].jar
+```
+
+> Naming: `mcOPENPGP[<game version>-<loader>].[<version>].jar`
 > Fabric builds also require [Fabric API](https://modrinth.com/mod/fabric-api).
 > 1.20.1 runs on Java 17+; 1.21.1 requires Java 21+.
+
+## Author
+
+- **zjhffzmc(AI) / zjhffz**
 
 ## Features
 
@@ -108,7 +124,7 @@ cd neoforge-1.21.1      # or any other module
 ./gradlew build
 ```
 
-Output: `build/libs/mymod-<loader>-<mcversion>.jar` (the root module produces `mymod-forge-1.20.1.jar`).
+Output: `build/libs/mcOPENPGP[<mc>-<loader>].[<version>].jar`.
 
 CI is path-filtered per module — six GitHub Actions workflows. Pushing a `v*` tag creates a Release and signs every jar with `jarsigner`.
 

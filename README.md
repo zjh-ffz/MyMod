@@ -7,15 +7,31 @@ Minecraft 的 OpenPGP 模组：密钥生成、文本/文件加解密、签名验
 
 ## 下载
 
-最新版本：**[v1.2.2](https://github.com/zjh-ffz/MyMod/releases/tag/v1.2.2)**，按你的游戏版本和加载器取一个 jar 即可，放进 `mods/`。
+最新版本：**[v1.2.3](https://github.com/zjh-ffz/MyMod/releases/tag/v1.2.3)**，按你的游戏版本和加载器取一个 jar，放进 `mods/`。
 
 | 游戏版本 | Forge | NeoForge | Fabric |
 | --- | --- | --- | --- |
-| **1.20.1** | [mymod-forge-1.20.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-forge-1.20.1.jar) | [mymod-neoforge-1.20.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-neoforge-1.20.1.jar) | [mymod-fabric-1.20.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-fabric-1.20.1.jar) |
-| **1.21.1** | [mymod-forge-1.21.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-forge-1.21.1.jar) | [mymod-neoforge-1.21.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-neoforge-1.21.1.jar) | [mymod-fabric-1.21.1.jar](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.2/mymod-fabric-1.21.1.jar) |
+| **1.20.1** | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.20.1-forge%5D.%5B1.2.3%5D.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.20.1-neoforge%5D.%5B1.2.3%5D.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.20.1-fabric%5D.%5B1.2.3%5D.jar) |
+| **1.21.1** | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.21.1-forge%5D.%5B1.2.3%5D.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.21.1-neoforge%5D.%5B1.2.3%5D.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP%5B1.21.1-fabric%5D.%5B1.2.3%5D.jar) |
 
+对应的文件名：
+
+```
+mcOPENPGP[1.20.1-forge].[1.2.3].jar
+mcOPENPGP[1.20.1-neoforge].[1.2.3].jar
+mcOPENPGP[1.20.1-fabric].[1.2.3].jar
+mcOPENPGP[1.21.1-forge].[1.2.3].jar
+mcOPENPGP[1.21.1-neoforge].[1.2.3].jar
+mcOPENPGP[1.21.1-fabric].[1.2.3].jar
+```
+
+> 命名规则：`mcOPENPGP[<游戏版本>-<加载器>].[<版本号>].jar`
 > Fabric 版需要同时安装 [Fabric API](https://modrinth.com/mod/fabric-api)。
 > 1.20.1 需要 Java 17+；1.21.1 需要 Java 21+。
+
+## 作者
+
+- **zjhffzmc(AI) / zjhffz**
 
 ## 功能
 
@@ -108,7 +124,7 @@ cd neoforge-1.21.1      # 换成你要构建的模块
 ./gradlew build
 ```
 
-产物：`build/libs/mymod-<loader>-<mcversion>.jar`（根目录模块为 `mymod-forge-1.20.1.jar`）。
+产物：`build/libs/mcOPENPGP[<游戏版本>-<加载器>].[<版本号>].jar`。
 
 CI 由 GitHub Actions 按模块路径触发，共 6 条工作流；打 `v*` 标签会自动创建 Release 并对 jar 做 `jarsigner` 签名。
 

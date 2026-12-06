@@ -1,14 +1,19 @@
 {
   "schemaVersion": 1,
   "id": "mymod",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "name": "MyMod OpenPGP 工具",
   "description": "OpenPGP 密钥生成、加解密、签名验签，支持文件与密钥服务器",
-  "authors": ["zjh-ffz"],
+  "authors": [
+    "zjhffzmc(AI)",
+    "zjhffz"
+  ],
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["com.example.mymod.MyMod"]
+    "main": [
+      "com.example.mymod.MyMod"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.15.0",
