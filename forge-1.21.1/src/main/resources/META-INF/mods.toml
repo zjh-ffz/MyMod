@@ -1,0 +1,19 @@
+modLoader="javafml"
+loaderVersion="[52,)"
+license="MIT"
+
+[[mods]]
+modId="mymod"
+version="1.1.0"
+displayName="MyMod OpenPGP 工具"
+authors="zjh-ffz"
+description='''
+Forge 1.21.1 的 OpenPGP 模组：密钥生成、文本与文件加解密、签名验签、加密口令库与密钥服务器下载。
+'''
+
+[[dependencies.mymod]]
+    modId="forge"
+    mandatory=true
+    versionRange="[52,)"
+    ordering="NONE"
+    side="BOTH"
