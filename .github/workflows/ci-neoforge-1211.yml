@@ -24,6 +24,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # job 级才能被 step 的 if 读取（secrets 不能直接写进 if）
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
     steps:
       - uses: actions/checkout@v4
 
@@ -42,12 +47,9 @@ jobs:
         run: ./gradlew build --no-daemon --no-configuration-cache
 
       - name: Sign JAR with keystore
-        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+        if: ${{ env.KEYSTORE_BASE64 != '' }}
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > /tmp/mymod.keystore
+          echo "$KEYSTORE_BASE64" | base64 --decode > /tmp/mymod.keystore
           jarsigner -keystore /tmp/mymod.keystore \
             -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
             neoforge-1.21.1/build/libs/mymod-neoforge-1.21.1.jar "$KEYSTORE_ALIAS"
