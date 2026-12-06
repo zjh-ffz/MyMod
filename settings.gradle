@@ -17,5 +17,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = 'mymod'
-include 'neoforge'
 // include 'libs'
