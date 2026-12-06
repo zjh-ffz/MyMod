@@ -1,6 +1,6 @@
 package com.example.mymod;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * 模组配置（COMMON）。可在 config/mymod-common.toml 里改。
@@ -10,16 +10,16 @@ public final class PgpConfig {
     private static final String DEFAULT_KEYSERVER = "https://keys.openpgp.org";
     private static final String DEFAULT_DATA_DIR = "mods/mymoddata";
 
-    public static final ModConfigSpec SPEC;
+    public static final ForgeConfigSpec SPEC;
 
-    private static final ModConfigSpec.ConfigValue<String> KEYSERVER;
-    private static final ModConfigSpec.BooleanValue ALLOW_INSECURE_HTTP;
-    private static final ModConfigSpec.ConfigValue<String> DATA_DIRECTORY;
-    private static final ModConfigSpec.BooleanValue DELETE_SOURCE_AFTER_DECRYPT;
-    private static final ModConfigSpec.BooleanValue REMEMBER_PASSPHRASE;
+    private static final ForgeConfigSpec.ConfigValue<String> KEYSERVER;
+    private static final ForgeConfigSpec.BooleanValue ALLOW_INSECURE_HTTP;
+    private static final ForgeConfigSpec.ConfigValue<String> DATA_DIRECTORY;
+    private static final ForgeConfigSpec.BooleanValue DELETE_SOURCE_AFTER_DECRYPT;
+    private static final ForgeConfigSpec.BooleanValue REMEMBER_PASSPHRASE;
 
     static {
-        ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         builder.comment("OpenPGP 设置").push("pgp");
 
         KEYSERVER = builder
@@ -82,7 +82,7 @@ public final class PgpConfig {
         }
     }
 
-    private static String read(ModConfigSpec.ConfigValue<String> value, String fallback) {
+    private static String read(ForgeConfigSpec.ConfigValue<String> value, String fallback) {
         try {
             String v = value.get();
             return (v == null || v.isBlank()) ? fallback : v;

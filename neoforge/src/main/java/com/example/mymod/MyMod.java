@@ -1,16 +1,16 @@
 package com.example.mymod;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.DistExecutor;
-import net.neoforged.fml.ModLoadingContext;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterClientCommandsEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.RegisterCommandsEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -24,7 +24,7 @@ public class MyMod {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, PgpConfig.SPEC, "mymod-common.toml");
 
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
-        NeoForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.register(this);
         DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> ClientHandlers::registerClientEvents);
     }
 
@@ -42,7 +42,7 @@ public class MyMod {
         }
 
         public static void registerClientEvents() {
-            NeoForge.EVENT_BUS.addListener(ClientHandlers::onRegisterClientCommands);
+            MinecraftForge.EVENT_BUS.addListener(ClientHandlers::onRegisterClientCommands);
         }
 
         public static void onRegisterClientCommands(RegisterClientCommandsEvent event) {
