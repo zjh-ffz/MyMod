@@ -309,7 +309,7 @@ public final class PgpManager {
     }
 
     public static String encrypt(String message, PgpProgress progress) throws Exception {
-        if (PgpRemote.enabled()) {
+        if (PgpRemote.shouldTryRemoteFirst()) {
             try {
                 progress.update(10, "远程加密（手机端）");
                 String r = PgpRemote.encrypt(message);
@@ -319,6 +319,23 @@ public final class PgpManager {
                 MyMod.LOGGER.warn("远程加密失败，回退本地: {}", e.getMessage());
             }
         }
+        try {
+            return encryptLocal(message, progress);
+        } catch (Exception e) {
+            if (PgpRemote.enabled()) {
+                try {
+                    progress.update(10, "本地加密失败，改走手机端");
+                    String r = PgpRemote.encrypt(message);
+                    progress.update(100, "远程加密完成");
+                    return r;
+                } catch (Exception ignored) {
+                }
+            }
+            throw e;
+        }
+    }
+
+    private static String encryptLocal(String message, PgpProgress progress) throws Exception {
         initialize();
         PGPPublicKey encryptionKey = findEncryptionKey();
         if (encryptionKey == null) {
@@ -384,16 +401,33 @@ public final class PgpManager {
     }
 
     public static String decrypt(String armoredCiphertext, PgpProgress progress) throws Exception {
-        if (PgpRemote.enabled()) {
+        if (PgpRemote.shouldTryRemoteFirst()) {
             try {
                 progress.update(10, "远程解密（手机端）");
-                String r = PgpRemote.decrypt(normalizeArmor(armoredCiphertext));
+                String r = PgpRemote.decrypt(armoredCiphertext);
                 progress.update(100, "远程解密完成");
                 return r;
             } catch (Exception e) {
                 MyMod.LOGGER.warn("远程解密失败，回退本地: {}", e.getMessage());
             }
         }
+        try {
+            return decryptLocal(armoredCiphertext, progress);
+        } catch (Exception e) {
+            if (PgpRemote.enabled()) {
+                try {
+                    progress.update(10, "本地解密失败，改走手机端");
+                    String r = PgpRemote.decrypt(armoredCiphertext);
+                    progress.update(100, "远程解密完成");
+                    return r;
+                } catch (Exception ignored) {
+                }
+            }
+            throw e;
+        }
+    }
+
+    private static String decryptLocal(String armoredCiphertext, PgpProgress progress) throws Exception {
         initialize();
         if (secretKeyRing == null) {
             throw new IllegalStateException("请先生成或导入私钥。");
@@ -413,7 +447,7 @@ public final class PgpManager {
     }
 
     public static String sign(String message, PgpProgress progress) throws Exception {
-        if (PgpRemote.enabled()) {
+        if (PgpRemote.shouldTryRemoteFirst()) {
             try {
                 progress.update(10, "远程签名（手机端）");
                 String r = PgpRemote.sign(message);
@@ -423,6 +457,23 @@ public final class PgpManager {
                 MyMod.LOGGER.warn("远程签名失败，回退本地: {}", e.getMessage());
             }
         }
+        try {
+            return signLocal(message, progress);
+        } catch (Exception e) {
+            if (PgpRemote.enabled()) {
+                try {
+                    progress.update(10, "本地签名失败，改走手机端");
+                    String r = PgpRemote.sign(message);
+                    progress.update(100, "远程签名完成");
+                    return r;
+                } catch (Exception ignored) {
+                }
+            }
+            throw e;
+        }
+    }
+
+    private static String signLocal(String message, PgpProgress progress) throws Exception {
         initialize();
         if (secretKeyRing == null) {
             throw new IllegalStateException("请先生成或导入私钥。");
@@ -457,7 +508,7 @@ public final class PgpManager {
     }
 
     public static boolean verify(String message, String armoredSignature, PgpProgress progress) throws Exception {
-        if (PgpRemote.enabled()) {
+        if (PgpRemote.shouldTryRemoteFirst()) {
             try {
                 progress.update(30, "远程验签（手机端）");
                 boolean r = PgpRemote.verify(message, armoredSignature);
@@ -467,6 +518,23 @@ public final class PgpManager {
                 MyMod.LOGGER.warn("远程验签失败，回退本地: {}", e.getMessage());
             }
         }
+        try {
+            return verifyLocal(message, armoredSignature, progress);
+        } catch (Exception e) {
+            if (PgpRemote.enabled()) {
+                try {
+                    progress.update(30, "本地验签失败，改走手机端");
+                    boolean r = PgpRemote.verify(message, armoredSignature);
+                    progress.update(100, "远程验签完成");
+                    return r;
+                } catch (Exception ignored) {
+                }
+            }
+            throw e;
+        }
+    }
+
+    private static boolean verifyLocal(String message, String armoredSignature, PgpProgress progress) throws Exception {
         initialize();
         progress.update(30, "解析签名");
         PGPSignature signature = null;

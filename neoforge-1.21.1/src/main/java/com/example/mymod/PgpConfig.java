@@ -20,6 +20,8 @@ public final class PgpConfig {
     private static final ModConfigSpec.BooleanValue REMOTE_ENABLED;
     private static final ModConfigSpec.ConfigValue<String> REMOTE_URL;
     private static final ModConfigSpec.ConfigValue<String> REMOTE_TOKEN;
+    private static final ModConfigSpec.BooleanValue REMOTE_ALWAYS;
+    private static final ModConfigSpec.IntValue REMOTE_CPU_THRESHOLD;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -55,6 +57,12 @@ public final class PgpConfig {
         REMOTE_TOKEN = builder
                 .comment("手机端访问令牌（与 App 里设置的一致）")
                 .define("remoteToken", "");
+        REMOTE_ALWAYS = builder
+                .comment("始终优先走手机端（默认 false：本地优先）")
+                .define("remoteAlways", false);
+        REMOTE_CPU_THRESHOLD = builder
+                .comment("CPU 负载达到该百分比时优先改走手机端")
+                .defineInRange("remoteCpuThreshold", 85, 1, 100);
 
         builder.pop();
         SPEC = builder.build();
@@ -101,6 +109,22 @@ public final class PgpConfig {
 
     public static String remoteToken() {
         return read(REMOTE_TOKEN, "");
+    }
+
+    public static boolean remoteAlways() {
+        try {
+            return REMOTE_ALWAYS.get();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public static int remoteCpuThreshold() {
+        try {
+            return REMOTE_CPU_THRESHOLD.get();
+        } catch (Exception e) {
+            return 85;
+        }
     }
 
     public static boolean rememberPassphrase() {

@@ -24,6 +24,41 @@ public final class PgpRemote {
         return PgpConfig.remoteEnabled() && url != null && !url.trim().isEmpty();
     }
 
+
+    /** CPU 负载百分比（取不到返回 -1）。用反射避免依赖 com.sun.management。 */
+    public static double cpuLoadPercent() {
+        try {
+            Object os = java.lang.management.ManagementFactory.getOperatingSystemMXBean();
+            for (String name : new String[]{"getCpuLoad", "getSystemCpuLoad"}) {
+                try {
+                    java.lang.reflect.Method m = os.getClass().getMethod(name);
+                    Object v = m.invoke(os);
+                    if (v instanceof Number) {
+                        double d = ((Number) v).doubleValue();
+                        if (d >= 0) {
+                            return d * 100.0;
+                        }
+                    }
+                } catch (NoSuchMethodException ignored) {
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return -1.0;
+    }
+
+    /** 默认本地运算；仅在 remoteAlways 或 CPU 负载达到阈值时优先走手机端。 */
+    public static boolean shouldTryRemoteFirst() {
+        if (!enabled()) {
+            return false;
+        }
+        if (PgpConfig.remoteAlways()) {
+            return true;
+        }
+        double load = cpuLoadPercent();
+        return load >= 0 && load >= PgpConfig.remoteCpuThreshold();
+    }
+
     private static JsonObject post(String path, JsonObject body) throws Exception {
         String base = PgpConfig.remoteUrl().trim();
         while (base.endsWith("/")) {

@@ -78,4 +78,16 @@ public final class PgpConfig {
     public static String remoteToken() {
         return get("remoteToken", "");
     }
+
+    public static boolean remoteAlways() {
+        return getBool("remoteAlways", false);
+    }
+
+    public static int remoteCpuThreshold() {
+        try {
+            return Integer.parseInt(get("remoteCpuThreshold", "85").trim());
+        } catch (Exception e) {
+            return 85;
+        }
+    }
 }
