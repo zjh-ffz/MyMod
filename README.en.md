@@ -7,22 +7,22 @@ The same feature set ships for **1.20.1 and 1.21.1, across Forge, NeoForge and F
 
 ## Download
 
-Latest: **[v1.2.3](https://github.com/zjh-ffz/MyMod/releases/tag/v1.2.3)**. Pick the jar matching your game version and loader, then drop it into `mods/`.
+Latest: **[v1.3.0](https://github.com/zjh-ffz/MyMod/releases/tag/v1.3.0)**. Pick the jar matching your game version and loader, then drop it into `mods/`.
 
 | Game version | Forge | NeoForge | Fabric |
 | --- | --- | --- | --- |
-| **1.20.1** | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.20.1-forge-1.2.3.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.20.1-neoforge-1.2.3.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.20.1-fabric-1.2.3.jar) |
-| **1.21.1** | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.21.1-forge-1.2.3.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.21.1-neoforge-1.2.3.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.21.1-fabric-1.2.3.jar) |
+| **1.20.1** | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.20.1-forge-1.3.0.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.20.1-neoforge-1.3.0.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.20.1-fabric-1.3.0.jar) |
+| **1.21.1** | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.21.1-forge-1.3.0.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.21.1-neoforge-1.3.0.jar) | [Download](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.21.1-fabric-1.3.0.jar) |
 
-Want the canonical file names (`mcOPENPGP[<game version>-<loader>].[<version>].jar`)? Grab **[mcOPENPGP-1.2.3-all.zip](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.2.3-all.zip)** — after extracting, the names match the convention exactly. GitHub strips `[` and `]` from release asset names, so individual assets use `-` separators.
+Want the canonical file names (`mcOPENPGP[<game version>-<loader>].[<version>].jar`)? Grab **[mcOPENPGP-1.3.0-all.zip](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.3.0-all.zip)** — after extracting, the names match the convention exactly. GitHub strips `[` and `]` from release asset names, so individual assets use `-` separators.
 
 ```
-mcOPENPGP[1.20.1-forge].[1.2.3].jar
-mcOPENPGP[1.20.1-neoforge].[1.2.3].jar
-mcOPENPGP[1.20.1-fabric].[1.2.3].jar
-mcOPENPGP[1.21.1-forge].[1.2.3].jar
-mcOPENPGP[1.21.1-neoforge].[1.2.3].jar
-mcOPENPGP[1.21.1-fabric].[1.2.3].jar
+mcOPENPGP[1.20.1-forge].[1.3.0].jar
+mcOPENPGP[1.20.1-neoforge].[1.3.0].jar
+mcOPENPGP[1.20.1-fabric].[1.3.0].jar
+mcOPENPGP[1.21.1-forge].[1.3.0].jar
+mcOPENPGP[1.21.1-neoforge].[1.3.0].jar
+mcOPENPGP[1.21.1-fabric].[1.3.0].jar
 ```
 
 > Naming: `mcOPENPGP[<game version>-<loader>].[<version>].jar`

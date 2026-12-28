@@ -43,6 +43,16 @@ public final class PgpConfig {
                 .comment("记住密钥口令（AES-256-GCM 加密后存入 passwords.json）")
                 .define("rememberPassphrase", true);
 
+        REMOTE_ENABLED = builder
+                .comment("启用内网接口：本机无法加解密时调用手机端 OpenPGP 工具")
+                .define("remoteEnabled", false);
+        REMOTE_URL = builder
+                .comment("手机端地址，例如 http://192.168.1.23:8765")
+                .define("remoteUrl", "");
+        REMOTE_TOKEN = builder
+                .comment("手机端访问令牌（与 App 里设置的一致）")
+                .define("remoteToken", "");
+
         builder.pop();
         SPEC = builder.build();
     }

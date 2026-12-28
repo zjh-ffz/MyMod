@@ -66,4 +66,16 @@ public final class PgpConfig {
     public static boolean rememberPassphrase() {
         return getBool("rememberPassphrase", true);
     }
+
+    public static boolean remoteEnabled() {
+        return getBool("remoteEnabled", false);
+    }
+
+    public static String remoteUrl() {
+        return get("remoteUrl", "");
+    }
+
+    public static String remoteToken() {
+        return get("remoteToken", "");
+    }
 }

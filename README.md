@@ -7,22 +7,22 @@ Minecraft 的 OpenPGP 模组：密钥生成、文本/文件加解密、签名验
 
 ## 下载
 
-最新版本：**[v1.2.3](https://github.com/zjh-ffz/MyMod/releases/tag/v1.2.3)**，按你的游戏版本和加载器取一个 jar，放进 `mods/`。
+最新版本：**[v1.3.0](https://github.com/zjh-ffz/MyMod/releases/tag/v1.3.0)**，按你的游戏版本和加载器取一个 jar，放进 `mods/`。
 
 | 游戏版本 | Forge | NeoForge | Fabric |
 | --- | --- | --- | --- |
-| **1.20.1** | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.20.1-forge-1.2.3.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.20.1-neoforge-1.2.3.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.20.1-fabric-1.2.3.jar) |
-| **1.21.1** | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.21.1-forge-1.2.3.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.21.1-neoforge-1.2.3.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.21.1-fabric-1.2.3.jar) |
+| **1.20.1** | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.20.1-forge-1.3.0.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.20.1-neoforge-1.3.0.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.20.1-fabric-1.3.0.jar) |
+| **1.21.1** | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.21.1-forge-1.3.0.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.21.1-neoforge-1.3.0.jar) | [下载](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.21.1-fabric-1.3.0.jar) |
 
-想保留原始文件名（`mcOPENPGP[<游戏版本>-<加载器>].[<版本号>].jar`）就下 **[mcOPENPGP-1.2.3-all.zip](https://github.com/zjh-ffz/MyMod/releases/download/v1.2.3/mcOPENPGP-1.2.3-all.zip)**，解压后文件名与命名规则完全一致 —— GitHub Release 会把资产名里的 `[` `]` 过滤掉，所以单文件资产用的是 `-` 分隔。
+想保留原始文件名（`mcOPENPGP[<游戏版本>-<加载器>].[<版本号>].jar`）就下 **[mcOPENPGP-1.3.0-all.zip](https://github.com/zjh-ffz/MyMod/releases/download/v1.3.0/mcOPENPGP-1.3.0-all.zip)**，解压后文件名与命名规则完全一致 —— GitHub Release 会把资产名里的 `[` `]` 过滤掉，所以单文件资产用的是 `-` 分隔。
 
 ```
-mcOPENPGP[1.20.1-forge].[1.2.3].jar
-mcOPENPGP[1.20.1-neoforge].[1.2.3].jar
-mcOPENPGP[1.20.1-fabric].[1.2.3].jar
-mcOPENPGP[1.21.1-forge].[1.2.3].jar
-mcOPENPGP[1.21.1-neoforge].[1.2.3].jar
-mcOPENPGP[1.21.1-fabric].[1.2.3].jar
+mcOPENPGP[1.20.1-forge].[1.3.0].jar
+mcOPENPGP[1.20.1-neoforge].[1.3.0].jar
+mcOPENPGP[1.20.1-fabric].[1.3.0].jar
+mcOPENPGP[1.21.1-forge].[1.3.0].jar
+mcOPENPGP[1.21.1-neoforge].[1.3.0].jar
+mcOPENPGP[1.21.1-fabric].[1.3.0].jar
 ```
 
 > 命名规则：`mcOPENPGP[<游戏版本>-<加载器>].[<版本号>].jar`
