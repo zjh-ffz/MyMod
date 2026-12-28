@@ -359,7 +359,7 @@ public final class PgpManager {
         if (PgpRemote.enabled()) {
             try {
                 progress.update(10, "远程解密（手机端）");
-                String r = PgpRemote.decrypt(normalizeArmor(armoredCiphertext));
+                String r = PgpRemote.decrypt(armoredCiphertext);
                 progress.update(100, "远程解密完成");
                 return r;
             } catch (Exception e) {
