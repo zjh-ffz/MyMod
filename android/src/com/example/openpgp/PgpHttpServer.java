@@ -157,6 +157,12 @@ public final class PgpHttpServer {
                 }
             }
 
+            if ("/pgp/publicKey.asc".equals(path)) {
+                String asc = PgpManager.exportPublicKey();
+                respondText(sock, 200, "application/pgp-keys", asc);
+                return;
+            }
+
             JsonObject resp;
             try {
                 resp = route(method, path, req);
@@ -183,6 +189,18 @@ public final class PgpHttpServer {
                 out.addProperty("hasSecretKey", PgpManager.hasSecretKey());
                 out.addProperty("fingerprint", PgpManager.secretFingerprint());
                 return out;
+            }
+            case "/keys.json": {
+                JsonObject one = new JsonObject();
+                one.addProperty("name", "本机公钥");
+                one.addProperty("fingerprint", PgpManager.secretFingerprint());
+                one.addProperty("url", "/pgp/publicKey.asc");
+                JsonObject arr = new JsonObject();
+                com.google.gson.JsonArray a = new com.google.gson.JsonArray();
+                a.add(one);
+                arr.addProperty("ok", true);
+                arr.add("keys", a);
+                return arr;
             }
             case "/pgp/publicKey": {
                 out.addProperty("ok", true);
@@ -222,6 +240,21 @@ public final class PgpHttpServer {
                 out.addProperty("error", "未知路径: " + path);
                 return out;
             }
+        }
+    }
+
+    private void respondText(Socket sock, int code, String contentType, String text) {
+        try {
+            byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+            String head = "HTTP/1.1 " + code + " OK\r\n"
+                    + "Content-Type: " + contentType + "; charset=utf-8\r\n"
+                    + "Content-Length: " + bytes.length + "\r\n"
+                    + "Connection: close\r\n\r\n";
+            OutputStream out = sock.getOutputStream();
+            out.write(head.getBytes(StandardCharsets.US_ASCII));
+            out.write(bytes);
+            out.flush();
+        } catch (Exception ignored) {
         }
     }
 

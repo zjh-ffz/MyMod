@@ -622,6 +622,17 @@ public final class PgpManager {
         return result;
     }
 
+    /** 从 ASCII Armor 文本导入公钥（可包含多个密钥环），返回新增数量。 */
+    public static int importPublicKeyArmored(String armored) throws Exception {
+        initialize();
+        List<PGPPublicKeyRing> rings = parsePublicKeyRings(armored);
+        int added = importPublicKeys(rings);
+        if (added > 0) {
+            saveKeys();
+        }
+        return added;
+    }
+
     public static int importPublicKeys(List<PGPPublicKeyRing> rings) {
         int added = 0;
         for (PGPPublicKeyRing ring : rings) {

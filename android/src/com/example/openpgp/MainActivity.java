@@ -1,6 +1,7 @@
 package com.example.openpgp;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -34,7 +35,7 @@ public class MainActivity extends Activity {
 
     private EditText identity, passphrase, textIn, sigIn;
     private TextView statusView, outputView;
-    private EditText portField, tokenField;
+    private EditText portField, tokenField, pubUrlField, lanUrlField;
     private Button serverBtn;
 
     private static final String PREFS = "pgp_prefs";
@@ -92,6 +93,22 @@ public class MainActivity extends Activity {
         root.addView(outputView);
         LinearLayout outRow = row(root);
         outRow.addView(button("复制输出", v -> copy(outputView.getText().toString())));
+
+        // ---------- 公钥同步 ----------
+        root.addView(sectionTitle("公钥同步"));
+        pubUrlField = addInput(root, "公网公钥地址（.asc / .pgp 直链）", false, "");
+        LinearLayout pubRow = row(root);
+        pubRow.addView(button("下载并导入", v -> {
+            final String url = pubUrlField.getText().toString().trim();
+            if (url.isEmpty()) { toast("请填写公钥地址"); return; }
+            doWork("下载公钥", () -> {
+                int n = PgpSync.downloadAndImport(url);
+                return "导入完成，新增 " + n + " 个公钥";
+            });
+        }));
+        lanUrlField = addInput(root, "内网同步地址（如 http://192.168.1.5:8765）", false, "");
+        LinearLayout lanRow = row(root);
+        lanRow.addView(button("获取列表（选择性同步）", v -> fetchLanList()));
 
         // ---------- 内网接口 ----------
         root.addView(sectionTitle("内网接口（给 MyMod 调用）"));
@@ -217,6 +234,57 @@ public class MainActivity extends Activity {
                 ui.post(() -> outputView.setText(label + " 失败: " + e.getMessage()));
             }
         });
+    }
+
+    private void fetchLanList() {
+        final String base = lanUrlField.getText().toString().trim();
+        if (base.isEmpty()) { toast("请填写内网同步地址"); return; }
+        outputView.setText("正在获取内网密钥列表…");
+        executor.execute(() -> {
+            try {
+                java.util.List<PgpSync.KeyItem> items = PgpSync.fetchManifest(base);
+                if (items.isEmpty()) { ui.post(() -> outputView.setText("内网没有可用公钥")); return; }
+                ui.post(() -> showSelectDialog(items));
+            } catch (Exception e) {
+                ui.post(() -> outputView.setText("获取列表失败: " + e.getMessage()));
+            }
+        });
+    }
+
+    private void showSelectDialog(java.util.List<PgpSync.KeyItem> items) {
+        final boolean[] checked = new boolean[items.size()];
+        String[] labels = new String[items.size()];
+        for (int i = 0; i < items.size(); i++) {
+            labels[i] = items.get(i).toString();
+            checked[i] = true;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("选择要同步的公钥")
+                .setMultiChoiceItems(labels, checked, (d, which, isChecked) -> checked[which] = isChecked)
+                .setPositiveButton("同步所选", (d, w) -> {
+                    int picked = 0;
+                    for (boolean b : checked) if (b) picked++;
+                    if (picked == 0) { toast("未选择任何公钥"); return; }
+                    executor.execute(() -> {
+                        int ok = 0, added = 0;
+                        StringBuilder err = new StringBuilder();
+                        for (int i = 0; i < items.size(); i++) {
+                            if (!checked[i]) continue;
+                            try {
+                                added += PgpSync.importItem(items.get(i));
+                                ok++;
+                            } catch (Exception e) {
+                                err.append(items.get(i).name).append(": ").append(e.getMessage()).append("\n");
+                            }
+                        }
+                        final int okF = ok, addedF = added;
+                        final String errF = err.toString();
+                        ui.post(() -> outputView.setText("同步完成: " + okF + " 个公钥，新增 " + addedF
+                                + (errF.isEmpty() ? "" : "\n失败:\n" + errF)));
+                    });
+                })
+                .setNegativeButton("取消", null)
+                .show();
     }
 
     // ------------------------------------------------------------ HTTP server
