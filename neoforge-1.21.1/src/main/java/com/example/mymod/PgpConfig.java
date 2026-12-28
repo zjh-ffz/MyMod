@@ -17,6 +17,9 @@ public final class PgpConfig {
     private static final ModConfigSpec.ConfigValue<String> DATA_DIRECTORY;
     private static final ModConfigSpec.BooleanValue DELETE_SOURCE_AFTER_DECRYPT;
     private static final ModConfigSpec.BooleanValue REMEMBER_PASSPHRASE;
+    private static final ModConfigSpec.BooleanValue REMOTE_ENABLED;
+    private static final ModConfigSpec.ConfigValue<String> REMOTE_URL;
+    private static final ModConfigSpec.ConfigValue<String> REMOTE_TOKEN;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -82,6 +85,22 @@ public final class PgpConfig {
         } catch (Exception e) {
             return true;
         }
+    }
+
+    public static boolean remoteEnabled() {
+        try {
+            return REMOTE_ENABLED.get();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public static String remoteUrl() {
+        return read(REMOTE_URL, "");
+    }
+
+    public static String remoteToken() {
+        return read(REMOTE_TOKEN, "");
     }
 
     public static boolean rememberPassphrase() {
